@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>加入拾光纪 - 注册</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        .form-box { width: 400px; margin: 80px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .form-box h2 { text-align: center; margin-bottom: 25px; color: #2c3e50; }
+        .form-box input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; }
+        .form-box input:focus { border-color: #3498db; outline: none; box-shadow: 0 0 5px rgba(52,152,219,0.3); }
+        .form-box button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        .form-box .link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .form-box .link a { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">拾光纪</div>
+        <ul class="nav-links">
+            <li><a href="index.html">时光首页</a></li>
+            <li><a href="gallery.html">影像长廊</a></li>
+            <li><a href="login.html">访客留名</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-box">
+        <h2>访客注册</h2>
+        <form id="regForm" onsubmit="return validateRegister()">
+            <input type="text" id="regUser" placeholder="设置访客名称 (至少2位)">
+            <input type="email" id="regEmail" placeholder="常用电子邮箱 (需包含@)">
+            <input type="password" id="regPass" placeholder="设置登录密码 (至少6位)">
+            <input type="password" id="confirmPass" placeholder="确认登录密码 (需一致)">
+            <button type="submit">完成注册</button>
+            <div class="link">已有账号？<a href="login.html">立即登录</a></div>
+        </form>
+    </div>
+
+    <footer><p>&copy; 2025 高扬 (Gao Yang) 的 Web 大作业项目. 版权所有.</p></footer>
+    <script src="jss/validation.js"></script>
+</body>
+</html>

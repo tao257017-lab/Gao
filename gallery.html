@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>影像长廊 - 拾光纪</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px 100px; 
+        }
+
+        .section-title {
+            margin: 50px 0 20px;
+            padding-left: 15px;
+            border-left: 5px solid #3498db;
+            color: #2c3e50;
+            font-size: 24px;
+            scroll-margin-top: 80px; 
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            background-color: #ddd;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 62, 80, 0.7);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .photo-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h3 { margin-bottom: 8px; font-size: 20px; }
+        .overlay p { font-size: 14px; line-height: 1.4; opacity: 0.9; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+        }
+
+        .bottom-nav .nav-links {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bottom-nav .nav-links li {
+            margin: 0 20px;
+        }
+
+        .bottom-nav .nav-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav .nav-links a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">拾光纪</div>
+        <ul class="nav-links">
+            <li><a href="index.html">时光首页</a></li>
+            <li><a href="gallery.html">影像长廊</a></li>
+            <li><a href="login.html">访客留名</a></li>
+        </ul>
+    </nav>
+
+    <div class="gallery-container">
+        <h1 style="text-align:center; color:#2c3e50; margin-top:20px;">影像长廊</h1>
+
+        <h2 class="section-title" id="campus">校园拾遗</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="images/银杏.jpg" alt="校园银杏">
+                <div class="overlay">
+                    <h3>冬日银杏</h3>
+                    <p>31栋前金黄的银杏叶，是交大送给师生最美的情书 </p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="images/厦大行政楼.jpg" alt="厦大行政楼">
+                <div class="overlay">
+                    <h3>嘉庚建筑</h3>
+                    <p>中西合璧的行政楼，见证百年的荣光 </p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="images/厦大涂鸦墙.jpg" alt="厦大涂鸦墙">
+                <div class="overlay">
+                    <h3>芙蓉隧道</h3>
+                    <p>每一笔涂鸦，都是青春最张扬的宣言 </p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="travel">旅途足迹</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="images/厦门沙滩.jpg" alt="厦门白城沙滩">
+                <div class="overlay">
+                    <h3>白城沙滩</h3>
+                    <p>在海风里，追逐厦门的浪花与晚霞 </p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="images/林科院树木.jpg" alt="林科院树木">
+                <div class="overlay">
+                    <h3>森之呼吸</h3>
+                    <p>江西省林科院内，挺拔翠绿的生命力 </p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="flowers">繁花集锦</h2>
+        <div class="gallery-grid">
+            <div class="photo-card"><img src="images/兰花.jpg" alt="兰花"><div class="overlay"><h3>幽兰空谷</h3><p>兰生深山，不以无人而不芳 </p></div></div>
+            <div class="photo-card"><img src="images/玫瑰.jpg" alt="玫瑰"><div class="overlay"><h3>烈焰玫瑰</h3><p>热烈而奔放，是夏日最美的注脚 </p></div></div>
+            <div class="photo-card"><img src="images/勿忘我.jpg" alt="勿忘我"><div class="overlay"><h3>勿忘我</h3><p>永恒的爱，在指尖轻轻流淌 </p></div></div>
+            <div class="photo-card"><img src="images/樱花.jpg" alt="樱花"><div class="overlay"><h3>春日粉樱</h3><p>飘落的瞬间，定格了整个春天 </p></div></div>
+            <div class="photo-card"><img src="images/白樱花.jpg" alt="白樱花"><div class="overlay"><h3>纯白樱花</h3><p>如雪般纯净，在枝头静静绽放 </p></div></div>
+            <div class="photo-card"><img src="images/油菜花田.jpg" alt="油菜花田"><div class="overlay"><h3>金色花海</h3><p>大地最灿烂的笑容 </p></div></div>
+        </div>
+
+        <h2 class="section-title" id="hometown">故乡风光</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="images/微信图片_20251231205338.jpg" alt="老家江边">
+                <div class="overlay">
+                    <h3>江边拾光</h3>
+                    <p>老家江边的波光粼粼，承载儿时的记忆 </p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="images/日出.jpg" alt="老家日出">
+                <div class="overlay">
+                    <h3>老家日出</h3>
+                    <p>第一缕曙光，唤醒沉睡的故乡 </p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="images/日落.jpg" alt="老家日落">
+                <div class="overlay">
+                    <h3>故乡余晖</h3>
+                    <p>那是归家的方向 </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <ul class="nav-links">
+            <li><a href="#campus">校园拾遗</a></li>
+            <li><a href="#travel">旅途足迹</a></li>
+            <li><a href="#flowers">繁花集锦</a></li>
+            <li><a href="#hometown">故乡风光</a></li>
+        </ul>
+    </nav>
+
+    <footer>
+      <strong> <p>&copy; 2025 高扬的Web大作业 版权所有.</p></strong> 
+    </footer>
+</body>
+</html>
